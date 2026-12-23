@@ -15,7 +15,7 @@ Intégration personnalisée pour les téléphones IP Yealink, développée pour 
 
 1. HACS > Dépôts personnalisés > ajouter ce dépôt (catégorie *Integration*), ou copier `custom_components/yealink` dans votre dossier `config`.
 2. Redémarrer Home Assistant, puis *Paramètres > Appareils et services > Ajouter une intégration > Yealink IP Phone*.
-3. Une notification contient toutes les lignes `action_url.*` à coller dans l'interface du téléphone (ou dans un fichier d'auto-provisioning). L'URL du webhook est aussi exposée par le capteur diagnostic « Action URL (webhook) ».
+3. Une notification contient toutes les lignes `action_url.*` à ajouter à un fichier d'auto-provisioning ; dans l'interface web du téléphone, coller seulement l'URL dans le champ de chaque événement. L'URL du webhook est aussi exposée par le capteur diagnostic « Action URL (webhook) ».
 
 ## Entités
 

@@ -18,6 +18,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from .api import YealinkClient
 from .const import (
     ACTION_URL_EVENTS,
+    ACTION_URL_PARAMETERS,
     ACTION_URL_VARIABLES,
     CONF_PASSWORD,
     CONF_POLL_STATUS,
@@ -56,7 +57,8 @@ def action_url_config(url: str) -> str:
     """Auto-provisioning lines for every event."""
     query = "&".join(f"{k}={v}" for k, v in ACTION_URL_VARIABLES.items())
     return "\n".join(
-        f"action_url.{event} = {url}?event={event}&{query}"
+        f"action_url.{ACTION_URL_PARAMETERS.get(event, event)} = "
+        f"{url}?event={event}&{query}"
         for event in ACTION_URL_EVENTS
     )
 
@@ -117,9 +119,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: YealinkConfigEntry) -> b
         url = webhook_url(hass, data[CONF_WEBHOOK_ID])
         persistent_notification.async_create(
             hass,
-            "Dans l'interface web du téléphone: **Features > Action URL**, ou en "
-            "auto-provisioning, ajoutez ces lignes (remplacez l'IP de Home "
-            f"Assistant si besoin) :\n\n```\n{action_url_config(url)}\n```\n\n"
+            "En auto-provisioning, ajoutez ces lignes au fichier de configuration "
+            "du téléphone. Dans son interface web (**Features > Action URL**), "
+            "collez seulement l'URL (à partir de `http`) dans le champ de chaque "
+            "événement. Remplacez l'IP de Home Assistant si besoin "
+            f":\n\n```\n{action_url_config(url)}\n```\n\n"
             "Autorisez aussi l'IP de Home Assistant dans **Security > Trusted IP > "
             "Action URI Allow IP List** pour le contrôle (boutons).",
             title=f"Yealink {data[CONF_NAME]} : configuration du téléphone",

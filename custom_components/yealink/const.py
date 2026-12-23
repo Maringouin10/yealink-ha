@@ -16,7 +16,7 @@ POLL_INTERVAL_SECONDS = 60
 STORAGE_VERSION = 1
 
 # Events the phone can push through "Action URL" (Features > Action URL).
-# key = phone parameter suffix (action_url.<key>), value = event name sent to HA.
+# These are the event names sent to HA (?event=<name>).
 ACTION_URL_EVENTS: tuple[str, ...] = (
     "setup_completed",
     "registered",
@@ -57,6 +57,23 @@ ACTION_URL_EVENTS: tuple[str, ...] = (
     "message_waiting",
     "autop_finish",
 )
+
+# Provisioning parameter suffix (action_url.<suffix>) for the events whose name
+# differs from the one documented by Yealink.
+ACTION_URL_PARAMETERS: dict[str, str] = {
+    "rejected_incoming_call": "reject_incoming_call",
+    "open_dnd": "dnd_on",
+    "close_dnd": "dnd_off",
+    "open_always_forward": "always_fwd_on",
+    "close_always_forward": "always_fwd_off",
+    "open_busy_forward": "busy_fwd_on",
+    "close_busy_forward": "busy_fwd_off",
+    "open_no_answer_forward": "no_answer_fwd_on",
+    "close_no_answer_forward": "no_answer_fwd_off",
+    "blind_transfer": "blind_transfer_call",
+    "attended_transfer": "attended_transfer_call",
+    "autop_finish": "setup_autop_finish",
+}
 
 # Variables substituted by the phone in the Action URL.
 ACTION_URL_VARIABLES: dict[str, str] = {
